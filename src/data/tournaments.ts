@@ -1,3 +1,5 @@
+import { withBase } from '../lib/paths';
+
 export type GameResult = 'W' | 'L' | 'T';
 
 export interface TournamentCalloutPokemon {
@@ -113,7 +115,11 @@ export function tournamentBySlug(slug: string): TournamentEvent | undefined {
 }
 
 export function spriteSrc(name: string): string {
-  return `/sprites/${name}.png`;
+  return withBase(`/sprites/${name}.png`);
+}
+
+export function emojiSrc(name: string): string {
+  return withBase(`/emoji/${name}.png`);
 }
 
 export function opponentLabel(opponent?: string): string {

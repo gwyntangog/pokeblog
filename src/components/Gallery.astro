@@ -1,6 +1,7 @@
 ---
 import { formatPostDate, sortedPosts, typeLabels, type BlogPost } from '../data/posts';
 import { spriteSrc } from '../data/tournaments';
+import { withBase } from '../lib/paths';
 
 interface Props {
   posts?: BlogPost[];
@@ -15,10 +16,10 @@ const ordered = sortedPosts(posts);
   <h2>All posts</h2>
   <div class="gallery">
     {ordered.map((post) => (
-      <a class="post-card card" href={`/posts/${post.slug}`}>
+      <a class="post-card card" href={withBase(`/posts/${post.slug}`)}>
         <div class:list={['post-cover', { 'sprite-cover': !post.cover }]}>
           {post.cover ? (
-            <img src={post.cover} alt={post.coverAlt ?? post.title} loading="lazy" />
+            <img src={withBase(post.cover)} alt={post.coverAlt ?? post.title} loading="lazy" />
           ) : (
             (post.sprites ?? []).map((sprite) => (
               <img class="sprite" src={spriteSrc(sprite)} alt={post.coverAlt ?? post.title} loading="lazy" />

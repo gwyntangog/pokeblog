@@ -1,5 +1,6 @@
 ---
 import { latestOfType } from '../data/posts';
+import { withBase } from '../lib/paths';
 
 const latestCardShow = latestOfType('card-show');
 const latestTournament = latestOfType('tournament');
@@ -16,16 +17,16 @@ const latestTournament = latestOfType('tournament');
       <div class="actions">
         <a class="btn solid" href="#gallery">See all</a>
         {latestCardShow && (
-          <a class="btn" href={`/posts/${latestCardShow.slug}`}>See latest card show</a>
+          <a class="btn" href={withBase(`/posts/${latestCardShow.slug}`)}>See latest card show</a>
         )}
         {latestTournament && (
-          <a class="btn" href={`/posts/${latestTournament.slug}`}>See latest tournament</a>
+          <a class="btn" href={withBase(`/posts/${latestTournament.slug}`)}>See latest tournament</a>
         )}
       </div>
     </div>
     <div class="hero-mascot">
       <img
-        src="/mascot.png"
+        src={withBase('/mascot.png')}
         alt="Gwyn's personal website mascot"
         width="220"
         height="294"

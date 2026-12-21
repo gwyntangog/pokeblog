@@ -2,8 +2,9 @@
 import PickUps from './PickUps.astro';
 import { formatPostDate, type BlogPost } from '../data/posts';
 import { type CardShowEvent } from '../data/cardShows';
-import { splitPixelEmoji } from '../data/tournaments';
+import { emojiSrc, splitPixelEmoji } from '../data/tournaments';
 import { resolveCards } from '../data/tcgdex';
+import { withBase } from '../lib/paths';
 
 interface Props {
   post: BlogPost;
@@ -26,7 +27,7 @@ const pickups = event ? await resolveCards(event.pickups) : [];
   <div class="sheet">
     <h2>Pickups</h2>
     {event.intro?.trim() && (
-      <p class="writeup intro">{splitPixelEmoji(event.intro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+      <p class="writeup intro">{splitPixelEmoji(event.intro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
     )}
     <PickUps
       cards={pickups}
@@ -35,14 +36,14 @@ const pickups = event ? await resolveCards(event.pickups) : [];
       highlightsLabel={event.highlightsLabel}
     />
     {event.outro?.trim() && (
-      <p class="writeup outro">{splitPixelEmoji(event.outro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+      <p class="writeup outro">{splitPixelEmoji(event.outro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
     )}
-    <p class="back"><a href="/">← Back to all posts</a></p>
+    <p class="back"><a href={withBase('/')}>← Back to all posts</a></p>
   </div>
 )}
 
 {!event && (
-  <p class="back"><a href="/">← Back to all posts</a></p>
+  <p class="back"><a href={withBase('/')}>← Back to all posts</a></p>
 )}
 
 <style>

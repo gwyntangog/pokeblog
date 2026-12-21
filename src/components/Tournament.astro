@@ -1,7 +1,8 @@
 ---
 import TournamentSummary from './TournamentSummary.astro';
 import { formatPostDate, type BlogPost } from '../data/posts';
-import { opponentLabel, splitPixelEmoji, spriteSrc, type TournamentEvent } from '../data/tournaments';
+import { emojiSrc, opponentLabel, splitPixelEmoji, spriteSrc, type TournamentEvent } from '../data/tournaments';
+import { withBase } from '../lib/paths';
 
 interface Props {
   post: BlogPost;
@@ -52,7 +53,7 @@ const { post, event } = Astro.props;
   <div class="sheet">
     <h2>Rounds</h2>
     {event.intro?.trim() && (
-      <p class="writeup intro">{splitPixelEmoji(event.intro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+      <p class="writeup intro">{splitPixelEmoji(event.intro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
     )}
     {event.rounds.map((round) => (
       <section class="pairing">
@@ -62,12 +63,12 @@ const { post, event } = Astro.props;
         </h3>
         <p class="opponent">Opponent: {opponentLabel(round.opponent)}</p>
         <div class:list={['pairing-body', { 'has-callout': (round.callouts?.length ?? 0) > 0 }]}>
-          <p class="writeup">{round.notes?.trim() ? splitPixelEmoji(round.notes.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value) : 'Round notes coming soon.'}</p>
+          <p class="writeup">{round.notes?.trim() ? splitPixelEmoji(round.notes.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value) : 'Round notes coming soon.'}</p>
           {(round.callouts?.length ?? 0) > 0 && (
             <aside class="callouts">
               {round.callouts?.map((callout) => (
                 <div class="callout">
-                  <p class="callout-label">{splitPixelEmoji(callout.label).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+                  <p class="callout-label">{splitPixelEmoji(callout.label).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
                   <div class="callout-pokemon-list">
                     {callout.pokemon.map((pokemon) => (
                       <div class="callout-pokemon">
@@ -84,14 +85,14 @@ const { post, event } = Astro.props;
       </section>
     ))}
     {event.outro?.trim() && (
-      <p class="writeup outro">{splitPixelEmoji(event.outro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+      <p class="writeup outro">{splitPixelEmoji(event.outro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
     )}
-    <p><a href="/">← Back to all posts</a></p>
+    <p><a href={withBase('/')}>← Back to all posts</a></p>
   </div>
 )}
 
 {!event && (
-  <p class="back"><a href="/">← Back to all posts</a></p>
+  <p class="back"><a href={withBase('/')}>← Back to all posts</a></p>
 )}
 
 <style>

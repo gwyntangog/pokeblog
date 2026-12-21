@@ -2,6 +2,7 @@
 import CardFace from './CardFace.astro';
 import type { PickupPhoto } from '../data/cardShows';
 import { type ResolvedCard } from '../data/tcgdex';
+import { withBase } from '../lib/paths';
 
 interface Props {
   cards: ResolvedCard[];
@@ -18,7 +19,7 @@ const highlightTitle = highlightsLabel?.trim() || 'Highlights';
   <div class="photos">
     {photos.map((photo) => (
       <figure class="lead">
-        <img src={photo.src} alt={photo.alt} />
+        <img src={withBase(photo.src)} alt={photo.alt} />
         {(photo.caption || photo.subcaption) && (
           <figcaption>
             {photo.caption && <span class="caption">{photo.caption}</span>}
@@ -34,7 +35,7 @@ const highlightTitle = highlightsLabel?.trim() || 'Highlights';
           {highlights.map((photo) => (
             <li>
               <figure>
-                <img src={photo.src} alt={photo.alt} />
+                <img src={withBase(photo.src)} alt={photo.alt} />
                 {(photo.caption || photo.subcaption) && (
                   <figcaption>
                     {photo.caption && <span class="caption">{photo.caption}</span>}

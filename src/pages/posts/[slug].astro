@@ -6,6 +6,7 @@ import CardShow from '../../components/CardShow.astro';
 import { formatPostDate, posts, typeLabels } from '../../data/posts';
 import { tournamentBySlug } from '../../data/tournaments';
 import { cardShowBySlug } from '../../data/cardShows';
+import { withBase } from '../../lib/paths';
 
 export function getStaticPaths() {
   return posts.map((post) => ({
@@ -35,9 +36,9 @@ const cardShow = post.type === 'card-show' ? cardShowBySlug(post.slug) : undefin
         <p class="eyebrow">{typeLabels[post.type]}</p>
         <h1>{post.title}</h1>
         <time datetime={post.date}>{formatPostDate(post.date)}</time>
-        {post.cover && <img class="cover pixel-frame" src={post.cover} alt={post.coverAlt ?? post.title} />}
+        {post.cover && <img class="cover pixel-frame" src={withBase(post.cover)} alt={post.coverAlt ?? post.title} />}
         <p>{post.excerpt}</p>
-        <p><a href="/">← Back to all posts</a></p>
+        <p><a href={withBase('/')}>← Back to all posts</a></p>
       </article>
     </div>
   )}
