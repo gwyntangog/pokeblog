@@ -30,14 +30,16 @@ const outro = event?.outro ? normalizeWriteup(event.outro) : '';
           <dt>Standing</dt>
           <dd>{event.standing}</dd>
         </div>
-        <div>
-          <dt>Deck</dt>
-          <dd class="deck">
-            {event.sprites.map((sprite) => (
+        <div class="deck-stat">
+          <div class="deck-copy">
+            <dt>Deck</dt>
+            <dd>{event.deck}</dd>
+          </div>
+          {event.sprites.map((sprite) => (
+            <span class="deck-sprite">
               <img src={spriteSrc(sprite)} alt="" />
-            ))}
-            <span>{event.deck}</span>
-          </dd>
+            </span>
+          ))}
         </div>
         <div>
           <dt>Format</dt>
@@ -110,11 +112,11 @@ const outro = event?.outro ? normalizeWriteup(event.outro) : '';
   }
   .stats {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 12px;
     margin: 0 0 20px;
   }
-  .stats div {
+  .stats > div {
     border: 3px solid var(--grey-500);
     padding: 10px 12px;
     background: var(--bg-panel);
@@ -128,20 +130,27 @@ const outro = event?.outro ? normalizeWriteup(event.outro) : '';
     font-size: 1.45rem;
     color: var(--blue-deep);
   }
-  .deck {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
+  .deck-stat {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: stretch;
+    align-content: start;
     gap: 8px;
   }
-  .deck img {
-    height: auto;
+  .deck-copy {
+    min-width: 0;
+  }
+  .deck-copy dd {
+    white-space: nowrap;
+  }
+  .deck-sprite {
+    display: flex;
+    align-items: flex-end;
+  }
+  .deck-sprite img {
+    height: calc((1.05rem * 1.35) + 2px + (1.45rem * 1.35));
     width: auto;
     image-rendering: pixelated;
-  }
-  .deck span {
-    min-width: 0;
-    overflow-wrap: anywhere;
   }
   .pairing {
     padding: 14px 0;
@@ -256,6 +265,9 @@ const outro = event?.outro ? normalizeWriteup(event.outro) : '';
   @media (max-width: 720px) {
     .stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .deck-stat {
+      grid-column: 1 / -1;
     }
     .pairing-body.has-callout {
       grid-template-columns: 1fr;
