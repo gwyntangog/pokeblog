@@ -2,8 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Tournament from '../../components/Tournament.astro';
+import CardShow from '../../components/CardShow.astro';
 import { formatPostDate, posts, typeLabels } from '../../data/posts';
 import { tournamentBySlug } from '../../data/tournaments';
+import { cardShowBySlug } from '../../data/cardShows';
 
 export function getStaticPaths() {
   return posts.map((post) => ({
@@ -14,6 +16,7 @@ export function getStaticPaths() {
 
 const { post } = Astro.props;
 const tournament = post.type === 'tournament' ? tournamentBySlug(post.slug) : undefined;
+const cardShow = post.type === 'card-show' ? cardShowBySlug(post.slug) : undefined;
 ---
 
 <Layout title={`${post.title} · Gwyn's PokeBlog`} description={post.excerpt}>
@@ -21,6 +24,10 @@ const tournament = post.type === 'tournament' ? tournamentBySlug(post.slug) : un
   {post.type === 'tournament' ? (
     <div class="page">
       <Tournament post={post} event={tournament} />
+    </div>
+  ) : post.type === 'card-show' ? (
+    <div class="page">
+      <CardShow post={post} event={cardShow} />
     </div>
   ) : (
     <div class="page">

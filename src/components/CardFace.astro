@@ -1,0 +1,56 @@
+---
+import { cardImageFallback, cardImageSrc, type ResolvedCard } from '../data/tcgdex';
+
+interface Props {
+  card: ResolvedCard;
+}
+
+const { card } = Astro.props;
+---
+
+{card.kind === 'cash' ? (
+  <div class="cash-card" aria-label="Cash">
+    <span class="cash-symbol">$</span>
+  </div>
+) : card.image ? (
+  <img
+    src={cardImageSrc(card.image)}
+    alt={card.name}
+    onerror={`this.onerror=null;this.src='${cardImageFallback(card.image)}'`}
+  />
+) : (
+  <div class="missing">{card.name}</div>
+)}
+
+<style>
+  img,
+  .missing,
+  .cash-card {
+    display: block;
+    width: 100%;
+    aspect-ratio: 63 / 88;
+    object-fit: contain;
+  }
+  .missing,
+  .cash-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .missing {
+    padding: 8px;
+    color: var(--grey-700);
+    font-size: 1rem;
+  }
+  .cash-card {
+    background: #c8efd4;
+    color: #1f7a3a;
+    font-family: var(--font-pixel);
+  }
+  .cash-symbol {
+    font-size: clamp(2.4rem, 8vw, 3.4rem);
+    line-height: 0.9;
+  }
+</style>

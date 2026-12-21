@@ -1,0 +1,86 @@
+---
+import PickUps from './PickUps.astro';
+import { formatPostDate, type BlogPost } from '../data/posts';
+import { type CardShowEvent } from '../data/cardShows';
+import { splitPixelEmoji } from '../data/tournaments';
+import { resolveCards } from '../data/tcgdex';
+
+interface Props {
+  post: BlogPost;
+  event?: CardShowEvent;
+}
+
+const { post, event } = Astro.props;
+const pickups = event ? await resolveCards(event.pickups) : [];
+---
+
+<div class="sheet">
+  <p class="eyebrow">Card show</p>
+  <h1>{post.title}</h1>
+  <time datetime={post.date}>{formatPostDate(post.date)}</time>
+
+  {!event && <p>{post.excerpt}</p>}
+</div>
+
+{event && (
+  <div class="sheet">
+    <h2>Pickups</h2>
+    {event.intro?.trim() && (
+      <p class="writeup intro">{splitPixelEmoji(event.intro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+    )}
+    <PickUps
+      cards={pickups}
+      photos={event.pickupPhotos}
+      highlights={event.highlights}
+      highlightsLabel={event.highlightsLabel}
+    />
+    {event.outro?.trim() && (
+      <p class="writeup outro">{splitPixelEmoji(event.outro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+    )}
+    <p class="back"><a href="/">← Back to all posts</a></p>
+  </div>
+)}
+
+{!event && (
+  <p class="back"><a href="/">← Back to all posts</a></p>
+)}
+
+<style>
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.2rem);
+  }
+  time {
+    display: block;
+    font-family: var(--font-pixel);
+    font-size: 1.15rem;
+    color: var(--grey-700);
+    margin-bottom: 0;
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+  }
+  .writeup {
+    margin: 0 0 16px;
+    color: var(--grey-700);
+    font-family: var(--font-note);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .outro {
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 2px solid var(--grey-200);
+  }
+  .pixel-emoji {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0 0.12em;
+    vertical-align: -0.18em;
+    image-rendering: pixelated;
+  }
+  .back {
+    margin: 16px 0 0;
+  }
+</style>

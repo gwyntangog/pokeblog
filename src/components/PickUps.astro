@@ -1,0 +1,174 @@
+---
+import CardFace from './CardFace.astro';
+import type { PickupPhoto } from '../data/cardShows';
+import { type ResolvedCard } from '../data/tcgdex';
+
+interface Props {
+  cards: ResolvedCard[];
+  photos?: PickupPhoto[];
+  highlights?: PickupPhoto[];
+  highlightsLabel?: string;
+}
+
+const { cards, photos = [], highlights = [], highlightsLabel } = Astro.props;
+const highlightTitle = highlightsLabel?.trim() || 'Highlights';
+---
+
+{photos.length > 0 || highlights.length > 0 ? (
+  <div class="photos">
+    {photos.map((photo) => (
+      <figure class="lead">
+        <img src={photo.src} alt={photo.alt} />
+        {(photo.caption || photo.subcaption) && (
+          <figcaption>
+            {photo.caption && <span class="caption">{photo.caption}</span>}
+            {photo.subcaption && <span class="subcaption">{photo.subcaption}</span>}
+          </figcaption>
+        )}
+      </figure>
+    ))}
+    {highlights.length > 0 && (
+      <section class="highlights">
+        <h3>{highlightTitle}</h3>
+        <ul class="details">
+          {highlights.map((photo) => (
+            <li>
+              <figure>
+                <img src={photo.src} alt={photo.alt} />
+                {(photo.caption || photo.subcaption) && (
+                  <figcaption>
+                    {photo.caption && <span class="caption">{photo.caption}</span>}
+                    {photo.subcaption && <span class="subcaption">{photo.subcaption}</span>}
+                  </figcaption>
+                )}
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+) : cards.length > 0 ? (
+  <ul class="pickups">
+    {cards.map((card) => (
+      <li class="pickup">
+        <CardFace card={card} />
+        <p class="name">
+          {card.kind === 'cash' ? 'Cash' : card.name}
+          {card.qty > 1 && <span class="qty"> ×{card.qty}</span>}
+        </p>
+        {card.kind === 'cash' ? (
+          <p class="set">Cash</p>
+        ) : (
+          card.set && <p class="set">{card.set}{card.localId ? ` · ${card.localId}` : ''}</p>
+        )}
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="empty">No pickups added yet.</p>
+)}
+
+<style>
+  .photos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    margin-top: 8px;
+    text-align: center;
+  }
+  .caption {
+    display: block;
+    color: #000000;
+    font-size: 1.15rem;
+    line-height: 1.15;
+  }
+  .subcaption {
+    display: block;
+    margin-top: 2px;
+    color: var(--grey-700);
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+  .highlights {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 2px solid var(--grey-200);
+  }
+  .highlights h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+  .details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .details li {
+    width: min(100%, 280px);
+  }
+  .details figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .details img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .pickups {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pickup {
+    min-width: 0;
+    width: calc((100% - 48px) / 4);
+    text-align: center;
+  }
+  .name {
+    margin: 8px 0 0;
+    color: #000000;
+    font-size: 1.2rem;
+    line-height: 1.15;
+  }
+  .qty {
+    color: var(--grey-700);
+  }
+  .set {
+    margin: 2px 0 0;
+    color: var(--grey-700);
+    font-size: 1rem;
+    line-height: 1.15;
+  }
+  .empty {
+    margin: 0;
+    color: var(--grey-700);
+  }
+  @media (max-width: 720px) {
+    .details li {
+      width: calc((100% - 16px) / 2);
+    }
+    .pickup {
+      width: calc((100% - 16px) / 2);
+    }
+  }
+</style>

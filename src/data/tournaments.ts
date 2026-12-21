@@ -36,10 +36,10 @@ export interface TournamentEvent {
 export const tournaments: TournamentEvent[] = [
   {
     slug: 'december-zenith-cup',
-    event: 'December Cup @ Zenith Comics',
+    event: 'Cup @ Zenith Comics',
     format: 'BO1',
     record: '4-2-0',
-    standing: '12/39',
+    standing: '12/37',
     deck: 'Slowking',
     sprites: ['slowking'],
     intro: `Zenith Comics is a bit of a trek so I had to head out early. Got there around 11:30 for deck check and got a warm-up match in with Matt H. (basic box). Forgot to bench Latias but had the pokedacity to retreat Mega Kang... It's a sign to do more in-person practice.`,
@@ -77,7 +77,7 @@ export const tournaments: TournamentEvent[] = [
         opponent: 'Sam H.',
         sprites: ['alakazam', 'budew','genesect','dunsparce'],
         result: 'L',
-        notes: `Alakazam decks worry me the most. I realize now this is probaly a remnant from the time I played Dragapult and Hydrapple. (Since the higher prize card pokemon you have, the more cooked you are against Alakazam.) And probably since I usually see them with Shaymin. This deck did not have Shaymin, but it did have Budew, which is also evil. I think I worried too much that I did a Kyurem too early in the game and this left my board state messed up. I think it would have gone differently if I waited a turn before using Kyurem. There was a chance where I could have taken another three prize cards using Kyurem but I wasnt able to draw into everything that I needed. I also clearly remember a turn where I wanted to use my prime catcher, but ACE SPEC Nullifier Genesect was out. Was a close match and I think I'm improving but this is a good reminder to invest in a better board state.`,
+        notes: `Alakazam decks worry me the most. I realize now this is probaly a remnant from the time I played Dragapult and Hydrapple. (Since the higher prize card pokemon you have, the more cooked you are against Alakazam.) And probably since I usually see them with Shaymin. This deck did not have Shaymin, but it did have Budew, which is also evil. I think I worried too much that I did a Kyurem too early in the game and this left my board state messed up. I think it would have gone differently if I waited a turn before using Kyurem. There was a chance where I could have taken another three prize cards using Kyurem but I wasnt able to draw into everything that I needed. I also clearly remember a turn where I wanted to use my prime catcher, but ACE SPEC Nullifier Genesect was out. Since I run a lot of special energy, Ruffian and Enhanced Hammer really disrupted me. Was a close match and I think I'm improving but this is a good reminder to invest in a better board state.`,
         callouts: [{
           label: 'Cause of my pain.',
           pokemon: [
