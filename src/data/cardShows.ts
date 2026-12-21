@@ -25,8 +25,10 @@ export interface CardShowEvent {
 export const cardShows: CardShowEvent[] = [
   {
     slug: 'december-causeway-card-show',
-    intro: ``,
-    outro: ``,
+    intro: `Causeway Card Show is ran by CardVault by Tom Brady, so it's heavily sports-focused. However, I did find some Pokemon tables, and two of them had particularly good selections! I was able to pick up a bunch of IR's I'd been eyeing.`,
+    outro: `I enjoy scenes where the Pokemon are just chilling and living their lives (see Cyclizar, Sandile, and Mudsdale). I love HYOGONOSUKE's artwork, so I HAD to pick up the SCR Ledian. Also a big fan of the art style on the Sandile card and the Aarune card.
+
+Overall, got a great trade in and a bunch of good deals. While most tables were for sports cards, the few Pokemon tables were pretty good. Since the Pokemon tables were so few, I think having a map or signs that mark where non-sports cards are would make it even better for other collectors. Otherwise, still a good experience, and I would go again!`,
     pickups: [
       { id: 'sv10.5b-135' },
       { id: 'sv04-195' },

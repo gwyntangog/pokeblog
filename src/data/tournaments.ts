@@ -241,6 +241,15 @@ const pixelEmojiPattern = new RegExp(
   'g',
 );
 
+export function normalizeWriteup(text: string): string {
+  return text
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((line) => line.trimStart())
+    .join('\n')
+    .trim();
+}
+
 export function splitPixelEmoji(text: string): Array<{ type: 'text' | 'emoji'; value: string }> {
   const parts: Array<{ type: 'text' | 'emoji'; value: string }> = [];
   let lastIndex = 0;

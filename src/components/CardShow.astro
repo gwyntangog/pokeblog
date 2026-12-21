@@ -2,7 +2,7 @@
 import PickUps from './PickUps.astro';
 import { formatPostDate, type BlogPost } from '../data/posts';
 import { type CardShowEvent } from '../data/cardShows';
-import { emojiSrc, splitPixelEmoji } from '../data/tournaments';
+import { emojiSrc, normalizeWriteup, splitPixelEmoji } from '../data/tournaments';
 import { resolveCards } from '../data/tcgdex';
 import { withBase } from '../lib/paths';
 
@@ -13,6 +13,8 @@ interface Props {
 
 const { post, event } = Astro.props;
 const pickups = event ? await resolveCards(event.pickups) : [];
+const intro = event?.intro ? normalizeWriteup(event.intro) : '';
+const outro = event?.outro ? normalizeWriteup(event.outro) : '';
 ---
 
 <div class="sheet">
@@ -26,8 +28,8 @@ const pickups = event ? await resolveCards(event.pickups) : [];
 {event && (
   <div class="sheet">
     <h2>Pickups</h2>
-    {event.intro?.trim() && (
-      <p class="writeup intro">{splitPixelEmoji(event.intro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+    {intro && (
+      <p class="writeup intro">{splitPixelEmoji(intro).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
     )}
     <PickUps
       cards={pickups}
@@ -35,8 +37,8 @@ const pickups = event ? await resolveCards(event.pickups) : [];
       highlights={event.highlights}
       highlightsLabel={event.highlightsLabel}
     />
-    {event.outro?.trim() && (
-      <p class="writeup outro">{splitPixelEmoji(event.outro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+    {outro && (
+      <p class="writeup outro">{splitPixelEmoji(outro).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
     )}
     <p class="back"><a href={withBase('/')}>← Back to all posts</a></p>
   </div>
@@ -67,6 +69,7 @@ const pickups = event ? await resolveCards(event.pickups) : [];
     font-size: 1.1rem;
     line-height: 1.5;
     white-space: pre-wrap;
+    text-indent: 0;
   }
   .outro {
     margin: 16px 0 0;

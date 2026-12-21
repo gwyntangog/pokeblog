@@ -1,7 +1,7 @@
 ---
 import TournamentSummary from './TournamentSummary.astro';
 import { formatPostDate, type BlogPost } from '../data/posts';
-import { emojiSrc, opponentLabel, splitPixelEmoji, spriteSrc, type TournamentEvent } from '../data/tournaments';
+import { emojiSrc, normalizeWriteup, opponentLabel, splitPixelEmoji, spriteSrc, type TournamentEvent } from '../data/tournaments';
 import { withBase } from '../lib/paths';
 
 interface Props {
@@ -10,6 +10,8 @@ interface Props {
 }
 
 const { post, event } = Astro.props;
+const intro = event?.intro ? normalizeWriteup(event.intro) : '';
+const outro = event?.outro ? normalizeWriteup(event.outro) : '';
 ---
 
 <div class="sheet">
@@ -52,8 +54,8 @@ const { post, event } = Astro.props;
 {event && (
   <div class="sheet">
     <h2>Rounds</h2>
-    {event.intro?.trim() && (
-      <p class="writeup intro">{splitPixelEmoji(event.intro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+    {intro && (
+      <p class="writeup intro">{splitPixelEmoji(intro).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
     )}
     {event.rounds.map((round) => (
       <section class="pairing">
@@ -63,7 +65,7 @@ const { post, event } = Astro.props;
         </h3>
         <p class="opponent">Opponent: {opponentLabel(round.opponent)}</p>
         <div class:list={['pairing-body', { 'has-callout': (round.callouts?.length ?? 0) > 0 }]}>
-          <p class="writeup">{round.notes?.trim() ? splitPixelEmoji(round.notes.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value) : 'Round notes coming soon.'}</p>
+          <p class="writeup">{round.notes && normalizeWriteup(round.notes) ? splitPixelEmoji(normalizeWriteup(round.notes)).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value) : 'Round notes coming soon.'}</p>
           {(round.callouts?.length ?? 0) > 0 && (
             <aside class="callouts">
               {round.callouts?.map((callout) => (
@@ -84,8 +86,8 @@ const { post, event } = Astro.props;
         </div>
       </section>
     ))}
-    {event.outro?.trim() && (
-      <p class="writeup outro">{splitPixelEmoji(event.outro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+    {outro && (
+      <p class="writeup outro">{splitPixelEmoji(outro).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
     )}
     <p><a href={withBase('/')}>← Back to all posts</a></p>
   </div>
@@ -220,6 +222,7 @@ const { post, event } = Astro.props;
     font-size: 1.1rem;
     line-height: 1.5;
     white-space: pre-wrap;
+    text-indent: 0;
   }
   .pixel-emoji {
     display: inline-block;
