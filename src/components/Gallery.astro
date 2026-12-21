@@ -1,0 +1,110 @@
+---
+import { formatPostDate, sortedPosts, typeLabels, type BlogPost } from '../data/posts';
+
+interface Props {
+  posts?: BlogPost[];
+}
+
+const { posts = sortedPosts() } = Astro.props;
+const ordered = sortedPosts(posts);
+---
+
+<section id="gallery" class="gallery-section">
+  <p class="eyebrow">Latest first</p>
+  <h2>All posts</h2>
+  <div class="gallery">
+    {ordered.map((post) => (
+      <a class="post-card card" href={`/posts/${post.slug}`}>
+        <div class="post-cover">
+          <img src={post.cover} alt={post.coverAlt} loading="lazy" />
+        </div>
+        <div class="post-meta">
+          <span class="chip">{typeLabels[post.type]}</span>
+          <time datetime={post.date}>{formatPostDate(post.date)}</time>
+        </div>
+        <h3>{post.title}</h3>
+        <p>{post.excerpt}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .gallery-section {
+    padding: 4px 0 0;
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 20px;
+  }
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0 0 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+  .post-card:hover {
+    color: inherit;
+  }
+  .post-cover {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-alt);
+    border-bottom: 3px solid var(--grey-500);
+  }
+  .post-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .post-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 14px;
+  }
+  .post-meta time {
+    font-family: var(--font-pixel);
+    font-size: 1.05rem;
+    color: var(--grey-700);
+  }
+  .post-card h3,
+  .post-card p {
+    padding: 0 14px;
+    margin: 0;
+  }
+  .post-card h3 {
+    font-size: 1.45rem;
+  }
+  .post-card p {
+    color: var(--grey-700);
+    font-size: 1.15rem;
+  }
+  .chip {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

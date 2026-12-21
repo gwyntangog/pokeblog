@@ -1,0 +1,91 @@
+---
+import { latestOfType } from '../data/posts';
+
+const latestCardShow = latestOfType('card-show');
+const latestTournament = latestOfType('tournament');
+---
+
+<section id="intro" class="hero">
+  <div class="hero-inner">
+    <div class="hero-actions">
+      <p class="eyebrow">Card shows, tournaments, and matches</p>
+      <h1>Gwyn's PokeBlog</h1>
+      <p class="tagline">
+        Notes from locals, card shows, and the binder. Pick a starting point.
+      </p>
+      <div class="actions">
+        <a class="btn solid" href="#gallery">See all</a>
+        {latestCardShow && (
+          <a class="btn" href={`/posts/${latestCardShow.slug}`}>See latest card show</a>
+        )}
+        {latestTournament && (
+          <a class="btn" href={`/posts/${latestTournament.slug}`}>See latest tournament</a>
+        )}
+      </div>
+    </div>
+    <div class="hero-mascot">
+      <img
+        src="/mascot.png"
+        alt="Gwyn's personal website mascot"
+        width="220"
+        height="294"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 12px 0 4px;
+  }
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+  }
+  .hero-mascot {
+    flex-shrink: 0;
+  }
+  .hero-mascot img {
+    display: block;
+    width: min(220px, 38vw);
+    height: auto;
+    filter: drop-shadow(4px 6px 0 rgba(47, 95, 167, 0.18));
+  }
+  .hero-actions {
+    flex: 0 1 360px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.2rem);
+    margin-bottom: 8px;
+  }
+  .tagline {
+    max-width: 36ch;
+    font-size: 1.35rem;
+    margin: 0 auto;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin: 20px auto 0;
+    max-width: 320px;
+  }
+  @media (max-width: 720px) {
+    .hero-inner {
+      flex-direction: column;
+      gap: 28px;
+      text-align: center;
+    }
+    .hero-actions {
+      flex-basis: auto;
+      width: 100%;
+    }
+    .actions {
+      max-width: none;
+    }
+  }
+</style>

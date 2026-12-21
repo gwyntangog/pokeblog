@@ -1,0 +1,47 @@
+---
+---
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/">
+      <img src="/moonball.png" alt="" width="36" height="36" />
+      <span>Gwyn's PokeBlog</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #e1f1fd;
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-pixel);
+    font-size: 1.7rem;
+    color: var(--blue-deep);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .brand img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+  .brand:hover {
+    color: var(--blue);
+  }
+</style>
