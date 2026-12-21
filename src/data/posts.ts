@@ -6,11 +6,21 @@ export interface BlogPost {
   date: string;
   type: PostType;
   excerpt: string;
-  cover: string;
-  coverAlt: string;
+  cover?: string;
+  coverAlt?: string;
+  sprites?: string[];
 }
 
 export const posts: BlogPost[] = [
+  {
+    slug: 'december-bo1-cup',
+    title: 'December BO1 cup',
+    date: '2026-12-20',
+    type: 'tournament',
+    excerpt: 'Slowking at a best-of-one cup. 4-2, finishing 12th of 39.',
+    sprites: ['slowking'],
+    coverAlt: 'Slowking pixel sprite',
+  },
   {
     slug: 'december-card-show',
     title: 'December card show haul',

@@ -1,0 +1,167 @@
+---
+import TournamentSummary from './TournamentSummary.astro';
+import { formatPostDate, type BlogPost } from '../data/posts';
+import { opponentLabel, spriteSrc, type TournamentEvent } from '../data/tournaments';
+
+interface Props {
+  post: BlogPost;
+  event?: TournamentEvent;
+}
+
+const { post, event } = Astro.props;
+---
+
+<div class="sheet">
+  <p class="eyebrow">Tournament</p>
+  <h1>{post.title}</h1>
+  <time datetime={post.date}>{formatPostDate(post.date)}</time>
+
+  {event?.intro?.trim() && <p class="writeup">{event.intro}</p>}
+
+  {event ? (
+    <>
+      <dl class="stats">
+        <div>
+          <dt>Record</dt>
+          <dd>{event.record}</dd>
+        </div>
+        <div>
+          <dt>Standing</dt>
+          <dd>{event.standing}</dd>
+        </div>
+        <div>
+          <dt>Deck</dt>
+          <dd class="deck">
+            {event.sprites.map((sprite) => (
+              <img src={spriteSrc(sprite)} alt="" />
+            ))}
+            <span>{event.deck}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>Format</dt>
+          <dd>{event.format}</dd>
+        </div>
+      </dl>
+      <TournamentSummary event={event} />
+    </>
+  ) : (
+    <p>{post.excerpt}</p>
+  )}
+</div>
+
+{event && (
+  <div class="sheet">
+    <h2>Rounds</h2>
+    {event.rounds.map((round) => (
+      <section class="pairing">
+        <h3>
+          Round {round.round}: {round.deck}
+          <span class={`tag result-${round.result.toLowerCase()}`}>{round.result}</span>
+        </h3>
+        <p class="opponent">Opponent: {opponentLabel(round.opponent)}</p>
+        <p class="writeup">{round.notes?.trim() ? round.notes : 'Round notes coming soon.'}</p>
+      </section>
+    ))}
+    {event.outro?.trim() && <p class="writeup outro">{event.outro}</p>}
+    <p><a href="/">← Back to all posts</a></p>
+  </div>
+)}
+
+{!event && (
+  <p class="back"><a href="/">← Back to all posts</a></p>
+)}
+
+<style>
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.2rem);
+  }
+  time {
+    display: block;
+    font-family: var(--font-pixel);
+    font-size: 1.15rem;
+    color: var(--grey-700);
+    margin-bottom: 16px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 20px;
+  }
+  .stats div {
+    border: 3px solid var(--grey-500);
+    padding: 10px 12px;
+    background: var(--bg-panel);
+  }
+  dt {
+    color: var(--grey-700);
+    font-size: 1.05rem;
+  }
+  dd {
+    margin: 2px 0 0;
+    font-size: 1.45rem;
+    color: var(--blue-deep);
+  }
+  .deck {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .deck img {
+    height: auto;
+    width: auto;
+    image-rendering: pixelated;
+  }
+  .deck span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .pairing {
+    padding: 14px 0;
+    border-top: 2px solid var(--grey-200);
+  }
+  .pairing h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+  }
+  .pairing .opponent {
+    margin: 0 0 6px;
+    color: var(--grey-700);
+    font-size: 1.1rem;
+  }
+  .pairing p {
+    margin: 0;
+    color: var(--grey-700);
+  }
+  .writeup {
+    margin: 0 0 16px;
+    color: var(--grey-700);
+    white-space: pre-wrap;
+  }
+  .outro {
+    margin: 16px 0;
+    padding-top: 14px;
+    border-top: 2px solid var(--grey-200);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 1.35rem;
+  }
+  .result-w { color: #1f7a3a; }
+  .result-l { color: #b42318; }
+  .result-t { color: #8a6a00; }
+  .back {
+    width: min(var(--content-width), 100%);
+    margin: 0 auto;
+    padding: 0 24px 24px;
+  }
+  @media (max-width: 720px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -195,8 +195,15 @@ button:focus-visible {
   color: var(--blue);
 }
 
+.btn,
+.chip,
+.card,
+.pixel-frame {
+  border-radius: 0;
+  border: 3px solid var(--grey-500);
+}
+
 .btn {
-  box-shadow: 6px 6px 0 var(--grey-300);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -204,19 +211,18 @@ button:focus-visible {
   font-family: var(--font-pixel);
   font-size: 1.45rem;
   padding: 8px 18px;
-  border-radius: var(--radius);
-  border: 3px solid var(--grey-500);
   color: var(--blue-deep);
   background: var(--bg-panel);
   text-decoration: none;
   cursor: pointer;
+  box-shadow: 6px 6px 0 var(--grey-300);
   transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
 }
 .btn:hover {
-  box-shadow: 8px 8px 0 var(--blue-light);
   background: var(--blue-deep);
   color: #fff;
   transform: translateY(-1px);
+  box-shadow: 8px 8px 0 var(--grey-300);
 }
 .btn.solid {
   background: var(--blue-deep);
@@ -231,7 +237,6 @@ button:focus-visible {
   font-family: var(--font-pixel);
   font-size: 1.15rem;
   padding: 1px 10px;
-  border-radius: 999px;
   background: var(--blue-pale);
   color: var(--blue-deep);
   margin: 0 6px 6px 0;
@@ -240,12 +245,14 @@ button:focus-visible {
 .card {
   transition: 0.15s;
   background: var(--bg-panel);
-  border: 3px solid var(--grey-500);
-  border-radius: var(--radius);
   padding: 20px 22px;
 }
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: 8px 8px 0 rgba(47, 95, 167, 0.2);
+  box-shadow: 8px 8px 0 rgba(111, 125, 140, 0.28);
+}
+
+.pixel-frame {
+  box-shadow: 4px 4px 0 rgba(111, 125, 140, 0.28);
 }

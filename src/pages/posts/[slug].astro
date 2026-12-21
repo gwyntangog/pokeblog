@@ -1,7 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
+import Tournament from '../../components/Tournament.astro';
 import { formatPostDate, posts, typeLabels } from '../../data/posts';
+import { tournamentBySlug } from '../../data/tournaments';
 
 export function getStaticPaths() {
   return posts.map((post) => ({
@@ -11,20 +13,27 @@ export function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const tournament = post.type === 'tournament' ? tournamentBySlug(post.slug) : undefined;
 ---
 
 <Layout title={`${post.title} · Gwyn's PokeBlog`} description={post.excerpt}>
   <Nav />
-  <div class="page">
-    <article class="sheet post">
-      <p class="eyebrow">{typeLabels[post.type]}</p>
-      <h1>{post.title}</h1>
-      <time datetime={post.date}>{formatPostDate(post.date)}</time>
-      <img class="cover" src={post.cover} alt={post.coverAlt} />
-      <p>{post.excerpt}</p>
-      <p><a href="/">← Back to all posts</a></p>
-    </article>
-  </div>
+  {post.type === 'tournament' ? (
+    <div class="page">
+      <Tournament post={post} event={tournament} />
+    </div>
+  ) : (
+    <div class="page">
+      <article class="sheet post">
+        <p class="eyebrow">{typeLabels[post.type]}</p>
+        <h1>{post.title}</h1>
+        <time datetime={post.date}>{formatPostDate(post.date)}</time>
+        {post.cover && <img class="cover pixel-frame" src={post.cover} alt={post.coverAlt ?? post.title} />}
+        <p>{post.excerpt}</p>
+        <p><a href="/">← Back to all posts</a></p>
+      </article>
+    </div>
+  )}
 </Layout>
 
 <style>
@@ -42,8 +51,6 @@ const { post } = Astro.props;
     width: 100%;
     max-height: 420px;
     object-fit: cover;
-    border: 3px solid var(--grey-500);
-    border-radius: var(--radius);
     margin-bottom: 16px;
   }
 </style>

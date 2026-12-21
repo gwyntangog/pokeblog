@@ -1,0 +1,130 @@
+---
+import { opponentLabel, spriteSrc, type TournamentEvent } from '../data/tournaments';
+
+interface Props {
+  event: TournamentEvent;
+}
+
+const { event } = Astro.props;
+---
+
+<section class="summary">
+  {event.rounds.map((round) => (
+    <article class="ticket">
+      <div class="ticket-body">
+        <p class="round">Round {round.round}</p>
+        <div class="deck-block">
+          <p class="deck-name">{round.deck}</p>
+          <p class="opponent">Opponent: {opponentLabel(round.opponent)}</p>
+        </div>
+        <div class="sprites">
+          {round.sprites.map((sprite) => (
+            <img src={spriteSrc(sprite)} alt="" />
+          ))}
+        </div>
+      </div>
+      <p class={`stub result-${round.result.toLowerCase()}`}>{round.result}</p>
+    </article>
+  ))}
+</section>
+
+<style>
+  .summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 8px 0 4px;
+  }
+  .ticket {
+    display: grid;
+    grid-template-columns: 1fr 72px;
+    align-items: stretch;
+    min-height: 72px;
+    border: 3px solid var(--grey-500);
+    background: var(--bg-panel);
+  }
+  .ticket-body {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 10px 14px;
+  }
+  .round {
+    margin: 0;
+    color: var(--grey-700);
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+  .sprites {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    min-width: 0;
+    flex: 1;
+  }
+  .sprites img {
+    width: auto;
+    height: auto;
+    display: block;
+    zoom: 0.6;
+    image-rendering: pixelated;
+  }
+  .deck-block {
+    min-width: 0;
+  }
+  .deck-name {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #000000;
+    white-space: nowrap;
+  }
+  .opponent {
+    margin: 0;
+    color: var(--grey-700);
+    font-size: 1.05rem;
+    line-height: 1.1;
+  }
+  .stub {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: #233244;
+  }
+  .result-w {
+    background: #c8efd4;
+    color: #1f7a3a;
+  }
+  .result-l {
+    background: #f8d0cd;
+    color: #b42318;
+  }
+  .result-t {
+    background: #ffe9a8;
+    color: #8a6a00;
+  }
+  @media (max-width: 720px) {
+    .ticket {
+      grid-template-columns: 1fr 60px;
+    }
+    .ticket-body {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .deck-name {
+      white-space: normal;
+    }
+    .sprites img {
+      width: auto;
+      height: auto;
+    }
+    .stub {
+      font-size: 2.2rem;
+    }
+  }
+</style>
