@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
@@ -20,5 +21,6 @@ const { title, description = "Gwyn's Pokemon blog: card shows, tournaments, and 
   </head>
   <body>
     <slot />
+    <Footer />
   </body>
 </html>

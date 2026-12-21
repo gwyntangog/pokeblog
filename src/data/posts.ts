@@ -13,8 +13,8 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
-    slug: 'december-bo1-cup',
-    title: 'December BO1 cup',
+    slug: 'december-zenith-cup',
+    title: 'December Cup @ Zenith Comics',
     date: '2026-12-20',
     type: 'tournament',
     excerpt: 'Slowking at a best-of-one cup. 4-2, finishing 12th of 39.',

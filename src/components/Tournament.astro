@@ -1,7 +1,7 @@
 ---
 import TournamentSummary from './TournamentSummary.astro';
 import { formatPostDate, type BlogPost } from '../data/posts';
-import { opponentLabel, spriteSrc, type TournamentEvent } from '../data/tournaments';
+import { opponentLabel, splitPixelEmoji, spriteSrc, type TournamentEvent } from '../data/tournaments';
 
 interface Props {
   post: BlogPost;
@@ -15,8 +15,6 @@ const { post, event } = Astro.props;
   <p class="eyebrow">Tournament</p>
   <h1>{post.title}</h1>
   <time datetime={post.date}>{formatPostDate(post.date)}</time>
-
-  {event?.intro?.trim() && <p class="writeup">{event.intro}</p>}
 
   {event ? (
     <>
@@ -53,6 +51,9 @@ const { post, event } = Astro.props;
 {event && (
   <div class="sheet">
     <h2>Rounds</h2>
+    {event.intro?.trim() && (
+      <p class="writeup intro">{splitPixelEmoji(event.intro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+    )}
     {event.rounds.map((round) => (
       <section class="pairing">
         <h3>
@@ -60,10 +61,31 @@ const { post, event } = Astro.props;
           <span class={`tag result-${round.result.toLowerCase()}`}>{round.result}</span>
         </h3>
         <p class="opponent">Opponent: {opponentLabel(round.opponent)}</p>
-        <p class="writeup">{round.notes?.trim() ? round.notes : 'Round notes coming soon.'}</p>
+        <div class:list={['pairing-body', { 'has-callout': (round.callouts?.length ?? 0) > 0 }]}>
+          <p class="writeup">{round.notes?.trim() ? splitPixelEmoji(round.notes.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value) : 'Round notes coming soon.'}</p>
+          {(round.callouts?.length ?? 0) > 0 && (
+            <aside class="callouts">
+              {round.callouts?.map((callout) => (
+                <div class="callout">
+                  <p class="callout-label">{splitPixelEmoji(callout.label).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+                  <div class="callout-pokemon-list">
+                    {callout.pokemon.map((pokemon) => (
+                      <div class="callout-pokemon">
+                        {pokemon.sprite && <img src={spriteSrc(pokemon.sprite)} alt="" />}
+                        <p class="callout-name">{pokemon.name}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </aside>
+          )}
+        </div>
       </section>
     ))}
-    {event.outro?.trim() && <p class="writeup outro">{event.outro}</p>}
+    {event.outro?.trim() && (
+      <p class="writeup outro">{splitPixelEmoji(event.outro.trim()).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={`/emoji/${part.value}.png`} alt="" /> : part.value)}</p>
+    )}
     <p><a href="/">← Back to all posts</a></p>
   </div>
 )}
@@ -133,6 +155,59 @@ const { post, event } = Astro.props;
     color: var(--grey-700);
     font-size: 1.1rem;
   }
+  .pairing-body.has-callout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: stretch;
+    gap: 0;
+  }
+  .pairing-body.has-callout .writeup {
+    min-width: 0;
+    padding-right: 18px;
+  }
+  .callouts {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-width: 148px;
+    max-width: 280px;
+    background: var(--blue-light);
+    padding: 12px 10px;
+  }
+  .callout {
+    padding: 0;
+    text-align: center;
+  }
+  .callout-label {
+    margin: 0;
+    color: var(--grey-700);
+    font-size: 1.05rem;
+  }
+  .callout-pokemon-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px 12px;
+  }
+  .callout-pokemon {
+    min-width: 72px;
+  }
+  .callout img:not(.pixel-emoji) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    margin: 6px auto;
+    zoom: 0.7;
+    image-rendering: pixelated;
+  }
+  .callout-name {
+    margin: 0;
+    color: #000000;
+    font-size: 1.2rem;
+  }
   .pairing p {
     margin: 0;
     color: var(--grey-700);
@@ -140,7 +215,22 @@ const { post, event } = Astro.props;
   .writeup {
     margin: 0 0 16px;
     color: var(--grey-700);
+    font-family: var(--font-note);
+    font-size: 1.1rem;
+    line-height: 1.5;
     white-space: pre-wrap;
+  }
+  .pixel-emoji {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0 0.12em;
+    vertical-align: -0.18em;
+    image-rendering: pixelated;
+  }
+  .callout-label .pixel-emoji {
+    width: 1.35em;
+    height: 1.35em;
   }
   .outro {
     margin: 16px 0;
@@ -162,6 +252,22 @@ const { post, event } = Astro.props;
   @media (max-width: 720px) {
     .stats {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pairing-body.has-callout {
+      grid-template-columns: 1fr;
+    }
+    .pairing-body.has-callout .writeup {
+      padding-right: 0;
+      margin-bottom: 12px;
+    }
+    .callouts {
+      width: 100%;
+      max-width: none;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .callout {
+      flex: 1 1 132px;
     }
   }
 </style>

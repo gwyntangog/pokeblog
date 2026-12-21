@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&display=swap');
 
 :root {
   /* Color tokens from the personal website */
@@ -34,6 +34,7 @@
   --font-body: 'VT323', monospace;
   --font-mono: 'VT323', monospace;
   --font-pixel: 'VT323', monospace;
+  --font-note: 'DotGothic16', sans-serif;
 
   /* Layout */
   --content-width: 960px;
