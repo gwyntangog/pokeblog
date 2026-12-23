@@ -1,0 +1,111 @@
+---
+import PickUps from './PickUps.astro';
+import { formatPostDate, postLabel, type OtherBlogPost } from '../data/posts';
+import { emojiSrc, normalizeWriteup, splitPixelEmoji, spriteSrc } from '../data/tournaments';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  post: OtherBlogPost;
+}
+
+const { post } = Astro.props;
+const body = post.body ? normalizeWriteup(post.body) : '';
+const pickupPhotos = post.pickupPhotos ?? [];
+const matchPhotos = post.matchPhotos ?? [];
+const pickupsLabel = post.pickupsLabel?.trim() || 'Pickups';
+const matchesLabel = post.matchesLabel?.trim() || 'Matches';
+---
+
+<div class="sheet">
+  <p class="eyebrow">{postLabel(post)}</p>
+  <h1>{post.title}</h1>
+  <time datetime={post.date}>{formatPostDate(post.date)}</time>
+  {post.cover ? (
+    <img class="cover pixel-frame" src={withBase(post.cover)} alt={post.coverAlt ?? post.title} />
+  ) : (post.sprites?.length ?? 0) > 0 ? (
+    <div class="sprites">
+      {post.sprites?.map((sprite) => (
+        <img src={spriteSrc(sprite)} alt={post.coverAlt ?? post.title} />
+      ))}
+    </div>
+  ) : null}
+  {body ? (
+    <p class="writeup">{splitPixelEmoji(body).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+  ) : (
+    <p>{post.excerpt}</p>
+  )}
+  {pickupPhotos.length === 0 && matchPhotos.length === 0 && (
+    <p><a href={withBase('/')}>← Back to all posts</a></p>
+  )}
+</div>
+
+{pickupPhotos.length > 0 && (
+  <div class="sheet">
+    <h2>{pickupsLabel}</h2>
+    <PickUps cards={[]} photos={pickupPhotos} />
+    {matchPhotos.length === 0 && (
+      <p class="back"><a href={withBase('/')}>← Back to all posts</a></p>
+    )}
+  </div>
+)}
+
+{matchPhotos.length > 0 && (
+  <div class="sheet">
+    <h2>{matchesLabel}</h2>
+    <PickUps cards={[]} photos={matchPhotos} />
+    <p class="back"><a href={withBase('/')}>← Back to all posts</a></p>
+  </div>
+)}
+
+<style>
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.2rem);
+  }
+  time {
+    display: block;
+    font-family: var(--font-pixel);
+    font-size: 1.15rem;
+    color: var(--grey-700);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+  }
+  .cover {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    margin-bottom: 16px;
+  }
+  .sprites {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .sprites img {
+    height: 96px;
+    width: auto;
+    image-rendering: pixelated;
+  }
+  .writeup {
+    margin: 0 0 16px;
+    color: var(--grey-700);
+    font-family: var(--font-note);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    text-indent: 0;
+  }
+  .pixel-emoji {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0 0.12em;
+    vertical-align: -0.18em;
+    image-rendering: pixelated;
+  }
+  .back {
+    margin: 16px 0 0;
+  }
+</style>

@@ -1,0 +1,7 @@
+League posts go in this folder.
+Use type: 'league'. Fill in matches, trades, format, rounds, and optional note.
+matches and trades can be a number or 'N/A'.
+Format can be BO1 or BO3. Round results can be W, L, WW, WLW, LL, LWL, and similar series.
+Use - as a placeholder for a game that did not happen, for example WW-.
+pickups is optional. Leave it out and the trades and pickups section will not appear.
+Add `scale` to a photo to shrink it, for example `scale: 0.5` for half width.

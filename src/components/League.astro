@@ -1,0 +1,288 @@
+---
+import PickUps from './PickUps.astro';
+import TournamentSummary from './TournamentSummary.astro';
+import { leagueCountLabel } from '../data/leagues';
+import { formatPostDate, hasLeaguePickups, type LeagueBlogPost } from '../data/posts';
+import { emojiSrc, matchOutcomeClass, matchResultLabel, normalizeWriteup, opponentLabel, splitPixelEmoji, spriteSrc } from '../data/tournaments';
+import { resolveCards } from '../data/tcgdex';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  post: LeagueBlogPost;
+}
+
+const { post } = Astro.props;
+const event = post.league;
+const intro = event.intro ? normalizeWriteup(event.intro) : '';
+const outro = event.outro ? normalizeWriteup(event.outro) : '';
+const note = event.note ? normalizeWriteup(event.note) : '';
+const showPickups = hasLeaguePickups(event.pickups);
+const pickupCards = showPickups ? await resolveCards(event.pickups?.cards ?? []) : [];
+const pickupIntro = event.pickups?.intro ? normalizeWriteup(event.pickups.intro) : '';
+const pickupOutro = event.pickups?.outro ? normalizeWriteup(event.pickups.outro) : '';
+const showPickupMedia = pickupCards.length > 0
+  || (event.pickups?.photos?.length ?? 0) > 0
+  || (event.pickups?.highlights?.length ?? 0) > 0;
+---
+
+<div class="sheet">
+  <p class="eyebrow">League</p>
+  <h1>{post.title}</h1>
+  <time datetime={post.date}>{formatPostDate(post.date)}</time>
+
+  <dl class="stats">
+    <div>
+      <dt>Matches</dt>
+      <dd>{leagueCountLabel(event.matches)}</dd>
+    </div>
+    <div>
+      <dt>Trades</dt>
+      <dd>{leagueCountLabel(event.trades)}</dd>
+    </div>
+    <div>
+      <dt>Format</dt>
+      <dd>{event.format}</dd>
+    </div>
+  </dl>
+  {note && (
+    <p class="note">{splitPixelEmoji(note).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+  )}
+  <TournamentSummary rounds={event.rounds} />
+</div>
+
+<div class="sheet">
+  <h2>Rounds</h2>
+  {intro && (
+    <p class="writeup intro">{splitPixelEmoji(intro).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+  )}
+  {event.rounds.map((round) => (
+    <section class="pairing">
+      <h3>
+        Round {round.round}: {round.deck}
+        <span class={`tag result-${matchOutcomeClass(round.result)}`}>{matchResultLabel(round.result)}</span>
+      </h3>
+      <p class="opponent">Opponent: {opponentLabel(round.opponent)}</p>
+      <div class:list={['pairing-body', { 'has-callout': (round.callouts?.length ?? 0) > 0 }]}>
+        <p class="writeup">{round.notes && normalizeWriteup(round.notes) ? splitPixelEmoji(normalizeWriteup(round.notes)).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value) : 'Round notes coming soon.'}</p>
+        {(round.callouts?.length ?? 0) > 0 && (
+          <aside class="callouts">
+            {round.callouts?.map((callout) => (
+              <div class="callout">
+                <p class="callout-label">{splitPixelEmoji(callout.label).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+                <div class="callout-pokemon-list">
+                  {callout.pokemon.map((pokemon) => (
+                    <div class="callout-pokemon">
+                      {pokemon.sprite && <img src={spriteSrc(pokemon.sprite)} alt="" />}
+                      <p class="callout-name">{pokemon.name}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </aside>
+        )}
+      </div>
+    </section>
+  ))}
+  {outro && (
+    <p class="writeup outro">{splitPixelEmoji(outro).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+  )}
+  {!showPickups && (
+    <p><a href={withBase('/')}>← Back to all posts</a></p>
+  )}
+</div>
+
+{showPickups && (
+  <div class="sheet">
+    <h2>Trades & Pickups</h2>
+    {pickupIntro && (
+      <p class="writeup intro">{splitPixelEmoji(pickupIntro).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+    )}
+    {showPickupMedia && (
+      <PickUps
+        cards={pickupCards}
+        photos={event.pickups?.photos}
+        highlights={event.pickups?.highlights}
+        highlightsLabel={event.pickups?.highlightsLabel}
+      />
+    )}
+    {pickupOutro && (
+      <p class="writeup outro">{splitPixelEmoji(pickupOutro).map((part) => part.type === 'emoji' ? <img class="pixel-emoji" src={emojiSrc(part.value)} alt="" /> : part.value)}</p>
+    )}
+    <p class="back"><a href={withBase('/')}>← Back to all posts</a></p>
+  </div>
+)}
+
+<style>
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.2rem);
+  }
+  time {
+    display: block;
+    font-family: var(--font-pixel);
+    font-size: 1.15rem;
+    color: var(--grey-700);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0 0 16px;
+  }
+  .stats > div {
+    border: 3px solid var(--grey-500);
+    padding: 10px 12px;
+    background: var(--bg-panel);
+  }
+  dt {
+    color: var(--grey-700);
+    font-size: 1.05rem;
+  }
+  dd {
+    margin: 2px 0 0;
+    font-size: 1.45rem;
+    color: var(--blue-deep);
+  }
+  .note {
+    margin: 0 0 16px;
+    color: var(--grey-700);
+    font-family: var(--font-note);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .pairing {
+    padding: 14px 0;
+    border-top: 2px solid var(--grey-200);
+  }
+  .pairing h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+  }
+  .pairing .opponent {
+    margin: 0 0 6px;
+    color: var(--grey-700);
+    font-size: 1.1rem;
+  }
+  .pairing-body.has-callout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: stretch;
+    gap: 0;
+  }
+  .pairing-body.has-callout .writeup {
+    min-width: 0;
+    padding-right: 18px;
+  }
+  .callouts {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-width: 148px;
+    max-width: 280px;
+    background: var(--blue-light);
+    padding: 12px 10px;
+  }
+  .callout {
+    padding: 0;
+    text-align: center;
+  }
+  .callout-label {
+    margin: 0;
+    color: var(--grey-700);
+    font-size: 1.05rem;
+  }
+  .callout-pokemon-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px 12px;
+  }
+  .callout-pokemon {
+    min-width: 72px;
+  }
+  .callout img:not(.pixel-emoji) {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    margin: 6px auto;
+    zoom: 0.7;
+    image-rendering: pixelated;
+  }
+  .callout-name {
+    margin: 0;
+    color: #000000;
+    font-size: 1.2rem;
+  }
+  .pairing p {
+    margin: 0;
+    color: var(--grey-700);
+  }
+  .writeup {
+    margin: 0 0 16px;
+    color: var(--grey-700);
+    font-family: var(--font-note);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    text-indent: 0;
+  }
+  .pixel-emoji {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0 0.12em;
+    vertical-align: -0.18em;
+    image-rendering: pixelated;
+  }
+  .callout-label .pixel-emoji {
+    width: 1.35em;
+    height: 1.35em;
+  }
+  .outro {
+    margin: 16px 0;
+    padding-top: 14px;
+    border-top: 2px solid var(--grey-200);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 1.35rem;
+  }
+  .result-w { color: #1f7a3a; }
+  .result-l { color: #b42318; }
+  .result-t { color: #8a6a00; }
+  .result-none { color: var(--grey-700); }
+  .back {
+    margin: 16px 0 0;
+  }
+  @media (max-width: 720px) {
+    .stats {
+      grid-template-columns: 1fr;
+    }
+    .pairing-body.has-callout {
+      grid-template-columns: 1fr;
+    }
+    .pairing-body.has-callout .writeup {
+      padding-right: 0;
+      margin-bottom: 12px;
+    }
+    .callouts {
+      width: 100%;
+      max-width: none;
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .callout {
+      flex: 1 1 132px;
+    }
+  }
+</style>

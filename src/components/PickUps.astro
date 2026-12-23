@@ -1,6 +1,6 @@
 ---
 import CardFace from './CardFace.astro';
-import type { PickupPhoto } from '../data/cardShows';
+import { photoScale, type PickupPhoto } from '../data/cardShows';
 import { type ResolvedCard } from '../data/tcgdex';
 import { withBase } from '../lib/paths';
 
@@ -18,7 +18,7 @@ const highlightTitle = highlightsLabel?.trim() || 'Highlights';
 {photos.length > 0 || highlights.length > 0 ? (
   <div class="photos">
     {photos.map((photo) => (
-      <figure class="lead">
+      <figure class="lead" style={`--photo-scale: ${photoScale(photo.scale)}`}>
         <img src={withBase(photo.src)} alt={photo.alt} />
         {(photo.caption || photo.subcaption) && (
           <figcaption>
@@ -34,7 +34,7 @@ const highlightTitle = highlightsLabel?.trim() || 'Highlights';
         <ul class="details">
           {highlights.map((photo) => (
             <li>
-              <figure>
+              <figure style={`--photo-scale: ${photoScale(photo.scale)}`}>
                 <img src={withBase(photo.src)} alt={photo.alt} />
                 {(photo.caption || photo.subcaption) && (
                   <figcaption>
@@ -81,8 +81,9 @@ const highlightTitle = highlightsLabel?.trim() || 'Highlights';
   }
   img {
     display: block;
-    width: 100%;
+    width: calc(100% * var(--photo-scale, 1));
     height: auto;
+    margin-inline: auto;
   }
   figcaption {
     margin-top: 8px;

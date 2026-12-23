@@ -1,7 +1,7 @@
 ---
 import TournamentSummary from './TournamentSummary.astro';
 import { formatPostDate, type BlogPost } from '../data/posts';
-import { emojiSrc, normalizeWriteup, opponentLabel, splitPixelEmoji, spriteSrc, type TournamentEvent } from '../data/tournaments';
+import { emojiSrc, matchOutcomeClass, matchResultLabel, normalizeWriteup, opponentLabel, splitPixelEmoji, spriteSrc, type TournamentEvent } from '../data/tournaments';
 import { withBase } from '../lib/paths';
 
 interface Props {
@@ -46,7 +46,7 @@ const outro = event?.outro ? normalizeWriteup(event.outro) : '';
           <dd>{event.format}</dd>
         </div>
       </dl>
-      <TournamentSummary event={event} />
+      <TournamentSummary rounds={event.rounds} />
     </>
   ) : (
     <p>{post.excerpt}</p>
@@ -63,7 +63,7 @@ const outro = event?.outro ? normalizeWriteup(event.outro) : '';
       <section class="pairing">
         <h3>
           Round {round.round}: {round.deck}
-          <span class={`tag result-${round.result.toLowerCase()}`}>{round.result}</span>
+          <span class={`tag result-${matchOutcomeClass(round.result)}`}>{matchResultLabel(round.result)}</span>
         </h3>
         <p class="opponent">Opponent: {opponentLabel(round.opponent)}</p>
         <div class:list={['pairing-body', { 'has-callout': (round.callouts?.length ?? 0) > 0 }]}>
@@ -257,6 +257,7 @@ const outro = event?.outro ? normalizeWriteup(event.outro) : '';
   .result-w { color: #1f7a3a; }
   .result-l { color: #b42318; }
   .result-t { color: #8a6a00; }
+  .result-none { color: var(--grey-700); }
   .back {
     width: min(var(--content-width), 100%);
     margin: 0 auto;

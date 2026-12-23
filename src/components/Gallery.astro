@@ -1,5 +1,5 @@
 ---
-import { formatPostDate, sortedPosts, typeLabels, type BlogPost } from '../data/posts';
+import { formatPostDate, postLabel, sortedPosts, type BlogPost } from '../data/posts';
 import { spriteSrc } from '../data/tournaments';
 import { withBase } from '../lib/paths';
 
@@ -27,7 +27,7 @@ const ordered = sortedPosts(posts);
           )}
         </div>
         <div class="post-meta">
-          <span class="chip">{typeLabels[post.type]}</span>
+          <span class="chip">{postLabel(post)}</span>
           <time datetime={post.date}>{formatPostDate(post.date)}</time>
         </div>
         <h3>{post.title}</h3>

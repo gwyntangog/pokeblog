@@ -1,15 +1,15 @@
 ---
-import { opponentLabel, spriteSrc, type TournamentEvent } from '../data/tournaments';
+import { matchOutcomeClass, matchResultLabel, opponentLabel, spriteSrc, type TournamentRound } from '../data/tournaments';
 
 interface Props {
-  event: TournamentEvent;
+  rounds: TournamentRound[];
 }
 
-const { event } = Astro.props;
+const { rounds } = Astro.props;
 ---
 
 <section class="summary">
-  {event.rounds.map((round) => (
+  {rounds.map((round) => (
     <article class="ticket">
       <div class="ticket-body">
         <p class="round">Round {round.round}</p>
@@ -23,7 +23,7 @@ const { event } = Astro.props;
           ))}
         </div>
       </div>
-      <p class={`stub result-${round.result.toLowerCase()}`}>{round.result}</p>
+      <p class:list={['stub', `result-${matchOutcomeClass(round.result)}`, { series: matchResultLabel(round.result).length > 1 }]}>{matchResultLabel(round.result)}</p>
     </article>
   ))}
 </section>
@@ -37,7 +37,7 @@ const { event } = Astro.props;
   }
   .ticket {
     display: grid;
-    grid-template-columns: 1fr 72px;
+    grid-template-columns: 1fr auto;
     align-items: stretch;
     min-height: 72px;
     border: 3px solid var(--grey-500);
@@ -90,10 +90,17 @@ const { event } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
+    min-width: 72px;
     margin: 0;
+    padding: 0 10px;
     font-size: 2.6rem;
     line-height: 1;
     color: #233244;
+  }
+  .stub.series {
+    min-width: 88px;
+    font-size: 1.55rem;
+    letter-spacing: 0.06em;
   }
   .result-w {
     background: #c8efd4;
@@ -107,9 +114,13 @@ const { event } = Astro.props;
     background: #ffe9a8;
     color: #8a6a00;
   }
+  .result-none {
+    background: var(--grey-200);
+    color: var(--grey-700);
+  }
   @media (max-width: 720px) {
     .ticket {
-      grid-template-columns: 1fr 60px;
+      grid-template-columns: 1fr auto;
     }
     .ticket-body {
       flex-direction: column;
@@ -124,7 +135,12 @@ const { event } = Astro.props;
       height: auto;
     }
     .stub {
+      min-width: 60px;
       font-size: 2.2rem;
+    }
+    .stub.series {
+      min-width: 76px;
+      font-size: 1.35rem;
     }
   }
 </style>
