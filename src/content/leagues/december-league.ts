@@ -5,7 +5,7 @@ const post: LeagueBlogPost = {
   title: "[Unofficial] League @ Friar Tuck's",
   date: '2026-12-22',
   type: 'league',
-  excerpt: 'Slowking games, a couple trades, and a late-night pack or two.',
+  excerpt: 'Got some practice in.',
   sprites: ['slowking'],
   coverAlt: 'Slowking pixel sprite',
   league: {
