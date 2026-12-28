@@ -7,7 +7,7 @@ const post: TournamentBlogPost = {
   type: 'tournament',
   excerpt: '2-2-0 record, finishing 11th of 16.',
   cover: 'public/assets/posts/battlegrounds decks.jpg',
-  coverAlt: 'Slowking pixel sprite',
+  coverAlt: 'Battlegrounds decks',
   tournament: {
     event: 'Challenge @ Battlegrounds',
     format: 'BO1',
