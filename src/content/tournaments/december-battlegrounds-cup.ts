@@ -16,7 +16,7 @@ const post: TournamentBlogPost = {
     deck: 'Slowking',
     sprites: ['slowking'],
     intro: `Bro said it was gonna be chill but it was not chill... :skull: the games were great though so I guess I can't really complain :thinking-face:.`,
-    outro: ``,
+    outro: `I'm considering some deck changes, or maybe trying the damage modifier version of Slowking. I like having Special Red Card and Judge in, but I may have to rethink which cards I replaced from my original list.`,
     rounds: [
       {
         round: 1,
