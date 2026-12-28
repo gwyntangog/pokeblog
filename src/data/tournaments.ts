@@ -140,6 +140,7 @@ const pixelEmojiByCode: Record<string, string> = {
   lol: 'face-with-tears-of-joy',
   sob: 'loudly-crying-face',
   smile: 'slightly-smiling-face',
+  thinking: 'thinking-face',
   ...Object.fromEntries(pixelEmojiFiles.map((name) => [name, name])),
 };
 

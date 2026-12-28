@@ -15,7 +15,7 @@ const post: TournamentBlogPost = {
     standing: '11/16',
     deck: 'Slowking',
     sprites: ['slowking'],
-    intro: ``,
+    intro: `Bro said it was gonna be chill but it was not chill... :skull: the games were great though so I guess I can't really complain :thinking-face:.`,
     outro: ``,
     rounds: [
       {
