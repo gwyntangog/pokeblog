@@ -33,7 +33,9 @@ const post: TournamentBlogPost = {
         opponent: 'Nick F.',
         sprites: ['applin', 'thwackey'],
         result: 'L',
-        notes: `Bricked. :< No other words. I did get to play another round with Nick after, and it went well. Not sure what the best approach is when Shaymin and Rabsca are on the bench. Munkidori? Not sure. Or should I just play like a pure 1-prizer deck? Kang is a big liability.`
+        notes: `Bricked. :< No other words. Bro didn't even need to bench Shaymin nor Rabsca. That's how cooked I was. :skull:
+
+        I did get to play another round with Nick after, and it went well. My opening was better, so he did end up benching Shaymin and Rabsca. I'm not really sure what the best approach is when they are on the bench though. Munkidori? Not sure. Or should I just play like a pure 1-prizer deck? Kang is a big liability.`
       },
       {
         round: 3,
