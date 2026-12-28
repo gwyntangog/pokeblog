@@ -6,7 +6,7 @@ const post: TournamentBlogPost = {
   date: '2026-12-27',
   type: 'tournament',
   excerpt: '2-2-0 record, finishing 11th of 16.',
-  cover: 'public/assets/posts/battlegrounds decks.jpg',
+  cover: 'public/assets/posts/battlegrounds_decks.jpg',
   coverAlt: 'Battlegrounds decks',
   tournament: {
     event: 'Challenge @ Battlegrounds',
